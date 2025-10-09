@@ -1,0 +1,87 @@
+Scheduled task executor
+
+Description: Implement a scheduled task in a Spring Boot application. Create a method within a Spring bean and annotate it with @Scheduled. Configure the annotation to run the task at a fixed rate or using a cron expression (e.g., @Scheduled(cron = "0 0 5 * * ?") to run at 5 AM every day). The application must be enabled for scheduling with @EnableScheduling.
+
+Skills Tested: Task scheduling, Spring's scheduling annotations, and cron expression syntax.
+
+## Requirements
+
+### Core Implementation
+1. Create a Spring Boot application with @SpringBootApplication annotation
+2. Enable scheduling using @EnableScheduling annotation
+3. Create a Spring component (@Component) containing scheduled tasks
+4. Implement multiple scheduled methods demonstrating different scheduling approaches:
+   - A cron-based task that runs at 5 AM every day
+   - A fixed-rate task that runs every 30 seconds
+   - A fixed-delay task that runs 15 seconds after the previous execution completes
+   - A cron-based task that runs every minute
+   - A task with initial delay that starts 10 seconds after application launch, then runs every 45 seconds
+
+### Technical Requirements
+- Use proper Maven project structure with appropriate dependencies
+- Include timestamp formatting to display execution times
+- Add a task counter for fixed-rate tasks to show incremental execution
+- Include proper exception handling (e.g., InterruptedException)
+- Simulate processing time in at least one task using Thread.sleep()
+- Display meaningful console output for each task execution
+
+### Testing Requirements
+Create a comprehensive test suite including:
+1. **Unit Tests**: Test individual scheduled methods without actual scheduling
+   - Verify output format and content
+   - Test timestamp formatting
+   - Test task counter functionality
+   - Test thread safety and interruption handling
+   - Test concurrent execution scenarios
+
+2. **Integration Tests**: Test the complete Spring Boot application
+   - Verify Spring context loads correctly
+   - Test that @EnableScheduling is properly configured
+   - Verify scheduled tasks execute automatically with real timing
+   - Test application startup messages
+   - Validate bean creation and configuration
+
+3. **Advanced Async Tests**: Use Awaitility library for better async testing
+   - Test natural scheduling behavior with polling assertions
+   - Verify multiple task executions over time
+   - Test that tasks don't block each other
+   - Validate sequential counter increments
+   - Test timing consistency across different task types
+
+### Project Structure Requirements
+- Proper Maven directory structure (src/main/java, src/test/java)
+- Package structure: com.example.scheduler
+- Include appropriate Maven dependencies for Spring Boot and testing
+- Add Awaitility dependency for advanced async testing
+
+### Documentation Requirements
+- Create comprehensive README.md with project overview and usage instructions
+- Create detailed test documentation explaining all test classes and methods
+- Include validation scripts for both Windows (.bat) and Unix (.sh) systems
+- Scripts should validate project structure, run tests, and generate reports
+
+### Expected Output
+When the application runs, it should display console output showing:
+- Application startup confirmation message
+- Timestamped execution logs for each scheduled task
+- Task counters where applicable
+- Clear identification of different task types (e.g., [FIXED RATE], [CRON MINUTE], etc.)
+
+### Cron Expression Reference
+Provide examples of common cron expressions:
+- Daily at specific time: "0 0 5 * * ?" (5 AM every day)
+- Every minute: "0 * * * * ?"
+- Every 2 hours: "0 0 */2 * * ?"
+- Business hours: "0 0 9-17 * * MON-FRI"
+
+### Validation Criteria
+The solution should demonstrate:
+- Correct use of Spring Boot scheduling annotations
+- Multiple scheduling strategies working simultaneously
+- Proper Spring application context configuration
+- Thread-safe execution of concurrent tasks
+- Comprehensive testing coverage
+- Professional project organization and documentation
+- Cross-platform compatibility through validation scripts
+
+This task tests understanding of Spring Boot scheduling, cron expressions, comprehensive testing strategies, and professional software development practices.
